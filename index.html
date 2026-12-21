@@ -141,10 +141,25 @@ section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 70px);display:grid
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .info svg{color:var(--lime)}}
 .social{display:flex;gap:10px;flex-wrap:wrap}
 footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--muted);font-size:13px;text-align:center}
+.holiday{background:var(--viola);color:#fff}
+.holiday .in{display:flex;gap:14px;align-items:flex-start;padding-block:14px}
+.holiday svg{flex:none;width:30px;height:30px;color:var(--lime);margin-top:2px}
+.holiday b{display:block;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--lime)}
+.holiday p{margin:2px 0 0;font-size:14px;line-height:1.45}
+.holiday strong{color:#fff}
+.hours-note{margin:6px 12px 4px;padding:10px 12px;border-radius:10px;background:var(--viola-soft);font-size:13px;color:var(--fg)}
 </style>
 
 </head>
 <body>
+<aside class="holiday" id="holiday" aria-label="Chiusura per le feste">
+  <div class="in">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M20 3v34M5.3 11.5l29.4 17M5.3 28.5l29.4-17M20 3l-4 4M20 3l4 4M20 37l-4-4M20 37l4-4"/></svg>
+    <div><b>Chiusura per le feste</b>
+    <p>Chiusi dal <strong>25 dicembre al 1° gennaio</strong>. Riapriamo <strong>sabato 2 gennaio</strong>. Chiusi anche <strong>mercoledì 6 gennaio</strong> (Epifania).</p>
+    <p>Buone feste da Parrucchificio 79!</p></div>
+  </div>
+</aside>
 <header class="hero in">
   <div class="logo"><img src="logo.jpg" alt="Logo Parrucchificio 79, parrucchiere ed estetica"></div>
   <div class="kicker">Parrucchiere &amp; Estetica · Cantù</div>
@@ -327,6 +342,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mute
     <div class="sec-head"><h2 id="h-info">Prenota</h2></div>
     <div class="card" style="padding:8px 8px 10px">
       <h3 style="padding:12px 12px 6px">Orari</h3>
+      <p class="hours-note" id="hours-note">Feste: chiuso dal 25 dicembre al 1° gennaio e mercoledì 6 gennaio.</p>
       <ul class="hours" id="hours">
         <li class="closed" data-d="1"><span class="day">Lunedì</span><span class="h">Chiuso</span></li>
         <li data-d="2" data-o="10:00" data-c="19:00"><span class="day">Martedì</span><span class="h">10:00 – 19:00</span></li>
@@ -389,24 +405,35 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mute
 })();
 (function(){
   try{
-    const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
     const g=t=>parts.find(p=>p.type===t).value;
     const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'));
     const now=(+g('hour')%24)*60+(+g('minute'));
+    const base=Date.UTC(+g('year'),+g('month')-1,+g('day'),12);
+    const iso=i=>new Date(base+i*864e5).toISOString().slice(0,10);
+    const CLOSED=new Set(['2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-06']);
+    const LAST='2027-01-06';
+    if(iso(0)>LAST){['holiday','hours-note'].forEach(id=>{const e=document.getElementById(id);if(e)e.hidden=true});}
     const m=s=>{const [h,mi]=s.split(':');return h*60+ +mi};
     const rows=[...document.querySelectorAll('#hours li')];
     const today=rows.find(r=>+r.dataset.d===d); if(today) today.classList.add('today');
     const st=document.getElementById('open-status');
     const nice=s=>s.replace(/^0/,'');
-    if(today && today.dataset.o && now>=m(today.dataset.o) && now<m(today.dataset.c)){
+    const GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+    const MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+    const openToday=today && today.dataset.o && !CLOSED.has(iso(0));
+    if(openToday && now>=m(today.dataset.o) && now<m(today.dataset.c)){
       st.textContent='Aperto ora · chiude alle '+nice(today.dataset.c); st.classList.add('open');
     } else {
-      let msg='Chiuso ora';
-      for(let i=0;i<8;i++){
+      let msg=CLOSED.has(iso(0))?'Chiuso per le feste':'Chiuso ora';
+      for(let i=0;i<21;i++){
         const dd=(d+i)%7, r=rows.find(x=>+x.dataset.d===dd);
-        if(!r||!r.dataset.o) continue;
+        if(!r||!r.dataset.o||CLOSED.has(iso(i))) continue;
         if(i===0 && now>=m(r.dataset.o)) continue;
-        const when=i===0?'oggi':i===1?'domani':r.querySelector('.day').textContent.toLowerCase();
+        let when;
+        if(i===0) when='oggi'; else if(i===1) when='domani';
+        else if(i<7) when=GG[dd];
+        else {const dt=new Date(base+i*864e5);when=GG[dd]+' '+dt.getUTCDate()+' '+MM[dt.getUTCMonth()];}
         msg+=' · riapre '+when+' alle '+nice(r.dataset.o); break;
       }
       st.textContent=msg;
