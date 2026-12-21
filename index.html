@@ -148,6 +148,27 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mute
 .holiday p{margin:2px 0 0;font-size:14px;line-height:1.45}
 .holiday strong{color:#fff}
 .hours-note{margin:6px 12px 4px;padding:10px 12px;border-radius:10px;background:var(--viola-soft);font-size:13px;color:var(--fg)}
+.egrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.ecard h3{display:flex;align-items:center;gap:10px;color:var(--viola)}
+:root[data-theme="dark"] .ecard h3{color:var(--lime-ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ecard h3{color:var(--lime-ink)}}
+.hic{width:26px;height:26px;flex:none;color:var(--lime-ink)}
+.sub{margin:10px 0 0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tagrow{margin:4px 0 16px;padding:10px 12px;border-radius:12px;background:var(--lime-soft);font-size:14px;line-height:1.4;color:var(--fg)}
+.tagrow span{display:inline-block;margin-right:6px;padding:2px 8px;border-radius:999px;background:var(--viola);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.epromo{background:var(--viola);color:#fff;border-radius:20px;padding:20px 20px 18px;display:grid;gap:8px}
+.ep-top{display:flex;justify-content:space-between;align-items:center}
+.ep-top svg{width:40px;height:40px;transform:rotate(12deg)}
+.ep-k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.ep-t{font-family:var(--display);font-size:48px;line-height:.9}
+.ep-s{font-size:14px;opacity:.9;margin:0}
+.ep-p{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ep-n{font-family:var(--display);font-size:28px}
+.ep-v{font-family:var(--display);font-size:52px;color:var(--lime);line-height:.9}
+.ep-p s{opacity:.7;font-size:16px}
+.ep-d{margin:0;font-size:14px;line-height:1.45}
+.ep-d b{color:var(--lime)}
+.ep-f{margin:0;font-size:13px;opacity:.85}
 </style>
 
 </head>
@@ -157,6 +178,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mute
     <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M20 3v34M5.3 11.5l29.4 17M5.3 28.5l29.4-17M20 3l-4 4M20 3l4 4M20 37l-4-4M20 37l4-4"/></svg>
     <div><b>Chiusura per le feste</b>
     <p>Chiusi dal <strong>25 dicembre al 1° gennaio</strong>. Riapriamo <strong>sabato 2 gennaio</strong>. Chiusi anche <strong>mercoledì 6 gennaio</strong> (Epifania).</p>
+    <p id="special-day" hidden><strong>Oggi lunedì 21 dicembre siamo aperti dalle 9:00 alle 18:00</strong>, apertura speciale prima delle feste.</p>
     <p>Buone feste da Parrucchificio 79!</p></div>
   </div>
 </aside>
@@ -248,50 +270,36 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mute
 
   <section id="estetica" aria-labelledby="h-est">
     <div class="sec-head"><h2 id="h-est">Estetica</h2></div>
-    <div class="card">
-      <h3>Pedicure</h3>
-      <ul class="list">
-        <li><span class="n">Pedicure estetico senza smalto</span><span class="d"></span><span class="p">28€</span></li>
-        <li><span class="n">Pedicure estetico con smalto</span><span class="d"></span><span class="p">30€</span></li>
-        <li><span class="n">Pedicure estetico con semipermanente</span><span class="d"></span><span class="p">42€</span></li>
-        <li><span class="n">Pedicure curativo senza smalto</span><span class="d"></span><span class="p">45€</span></li>
-        <li><span class="n">Pedicure curativo con smalto</span><span class="d"></span><span class="p">50€</span></li>
-        <li><span class="n">Pedicure curativo con semipermanente</span><span class="d"></span><span class="p">55€</span></li>
-      </ul>
+    <div class="epromo">
+      <div class="ep-top"><span class="ep-k">Promo di dicembre</span><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="20" fill="#fff"/><g fill="#552C78"><circle cx="28" cy="28" r="9"/><circle cx="72" cy="28" r="9"/><circle cx="50" cy="50" r="9"/><circle cx="28" cy="72" r="9"/><circle cx="72" cy="72" r="9"/></g></svg></div>
+      <div class="ep-t">Fisiotron</div>
+      <p class="ep-s">Stimolazione e tonificazione con ultrasuoni · 1 ora e 30 minuti</p>
+      <div class="ep-p"><span class="ep-n">3 sedute</span><span class="ep-v">180€</span><s>207€</s></div>
+      <p class="ep-d"><b>Lancia il dado e scopri la sorpresa:</b> manicure, trattamento viso, massaggio mani o piedi, una seduta omaggio, piega o prodotto omaggio.</p>
+      <p class="ep-f">Acquistandola a dicembre è valida per tutto gennaio.</p>
     </div>
-    <div class="card">
-      <h3>Mani</h3>
-      <ul class="list">
-        <li><span class="n">Mani senza smalto</span><span class="d"></span><span class="p">25€</span></li>
-        <li><span class="n">Mani smalto normale</span><span class="d"></span><span class="p">28€</span></li>
-        <li><span class="n">Mani semipermanente</span><span class="d"></span><span class="p">35€</span></li>
-      </ul>
+    <div class="egrid">
+    <div class="card ecard">
+      <h3><svg class="hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3c2.5 0 4 2.6 4 6.5 0 2.6-.7 4.4-.7 6.3 0 2.3 1.2 3.3 1.2 4.7A1.8 1.8 0 0 1 11.7 22C9 22 6 19 6 13.5 6 7.5 6.8 3 9 3z"/><circle cx="16" cy="4" r="1.3"/><circle cx="18.6" cy="6.4" r="1.1"/><circle cx="19.6" cy="9.6" r="1"/></svg>Pedicure</h3>
+      <p class="sub">Estetico</p>
+      <ul class="list"><li><span class="n">Senza smalto</span><span class="d"></span><span class="p">28€</span></li><li><span class="n">Con smalto</span><span class="d"></span><span class="p">30€</span></li><li><span class="n">Con semipermanente</span><span class="d"></span><span class="p">42€</span></li></ul>
+      <p class="sub">Curativo</p>
+      <ul class="list"><li><span class="n">Senza smalto</span><span class="d"></span><span class="p">45€</span></li><li><span class="n">Con smalto</span><span class="d"></span><span class="p">50€</span></li><li><span class="n">Con semipermanente</span><span class="d"></span><span class="p">55€</span></li></ul>
     </div>
-    <div class="card">
-      <h3>Ceretta</h3>
-      <ul class="list">
-        <li><span class="n">Gamba intera</span><span class="d"></span><span class="p">37€</span></li>
-        <li><span class="n">Mezza gamba</span><span class="d"></span><span class="p">30€</span></li>
-        <li><span class="n">Braccia / spalle</span><span class="d"></span><span class="p">27€</span></li>
-        <li><span class="n">Ascelle</span><span class="d"></span><span class="p">17€</span></li>
-        <li><span class="n">Inguine</span><span class="d"></span><span class="p">17€</span></li>
-        <li><span class="n">Baffetti</span><span class="d"></span><span class="p">5€</span></li>
-        <li><span class="n">Mento</span><span class="d"></span><span class="p">5€</span></li>
-        <li><span class="n">Sopracciglia</span><span class="d"></span><span class="p">8€</span></li>
-        <li><span class="n">Pacchetto ceretta completa</span><span class="d"></span><span class="p">79€</span></li>
-      </ul>
+    <div class="card ecard">
+      <h3><svg class="hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="7" rx="1.5"/><rect x="6" y="9" width="12" height="13" rx="3"/><path d="M9 14v4"/></svg>Mani</h3>
+      <ul class="list"><li><span class="n">Senza smalto</span><span class="d"></span><span class="p">25€</span></li><li><span class="n">Smalto normale</span><span class="d"></span><span class="p">28€</span></li><li><span class="n">Semipermanente</span><span class="d"></span><span class="p">35€</span></li></ul>
+      <p class="tagrow"><span>Promo</span> Semipermanente a <b>20€</b> il martedì e il giovedì, con frequenza di tre settimane</p>
     </div>
-    <div class="card">
-      <h3>Viso</h3>
-      <ul class="list">
-        <li><span class="n">Pulizia del viso</span><span class="d"></span><span class="p"><em>da</em>60€</span></li>
-      </ul>
+    <div class="card ecard">
+      <h3><svg class="hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M4 10c2-2 5-1 8 0s6 2 8 0"/><path d="M15 2l-3 9"/></svg>Ceretta</h3>
+      <ul class="list"><li><span class="n">Gamba intera</span><span class="d"></span><span class="p">37€</span></li><li><span class="n">Mezza gamba</span><span class="d"></span><span class="p">30€</span></li><li><span class="n">Braccia / spalle</span><span class="d"></span><span class="p">27€</span></li><li><span class="n">Ascelle</span><span class="d"></span><span class="p">17€</span></li><li><span class="n">Inguine</span><span class="d"></span><span class="p">17€</span></li><li><span class="n">Sopracciglia</span><span class="d"></span><span class="p">8€</span></li><li><span class="n">Baffetti</span><span class="d"></span><span class="p">5€</span></li><li><span class="n">Mento</span><span class="d"></span><span class="p">5€</span></li></ul>
+      <p class="tagrow"><span>Pacchetto</span> Ceretta completa a <b>79€</b></p>
     </div>
-    <div class="card">
-      <h3>Fisiotron · promo di dicembre</h3>
-      <ul class="list">
-        <li><span class="n">3 sedute di stimolazione e tonificazione con ultrasuoni <small>1 ora e 30 minuti · invece di 207€ · lancia il dado e scopri la sorpresa · valida per tutto gennaio</small></span><span class="d"></span><span class="p">180€</span></li>
-      </ul>
+    <div class="card ecard">
+      <h3><svg class="hic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01M15.5 10h.01"/><path d="M8.5 15c2 1.6 5 1.6 7 0"/><path d="M5 6c2 1 3 0 4-2M19 6c-2 1-3 0-4-2"/></svg>Viso</h3>
+      <ul class="list"><li><span class="n">Pulizia del viso</span><span class="d"></span><span class="p"><em>da</em>60€</span></li></ul>
+    </div>
     </div>
   </section>
 
@@ -390,20 +398,24 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mute
     const nice=s=>s.replace(/^0/,'');
     const GG=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
     const MM=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
-    const openToday=today && today.dataset.o && !CLOSED.has(iso(0));
-    if(openToday && now>=m(today.dataset.o) && now<m(today.dataset.c)){
-      st.textContent='Aperto ora · chiude alle '+nice(today.dataset.c); st.classList.add('open');
+    const SPECIAL={'2026-12-21':['09:00','18:00']};
+    const hrs=i=>{const k=iso(i);if(SPECIAL[k])return SPECIAL[k];if(CLOSED.has(k))return null;const r=rows.find(x=>+x.dataset.d===(d+i)%7);return r&&r.dataset.o?[r.dataset.o,r.dataset.c]:null};
+    if(SPECIAL[iso(0)]){const sd=document.getElementById('special-day');if(sd)sd.hidden=false;
+      if(today){today.classList.remove('closed');today.querySelector('.h').textContent=nice(SPECIAL[iso(0)][0])+' – '+nice(SPECIAL[iso(0)][1])+' · apertura speciale';}}
+    const th=hrs(0);
+    if(th && now>=m(th[0]) && now<m(th[1])){
+      st.textContent='Aperto ora · chiude alle '+nice(th[1]); st.classList.add('open');
     } else {
       let msg=CLOSED.has(iso(0))?'Chiuso per le feste':'Chiuso ora';
       for(let i=0;i<21;i++){
-        const dd=(d+i)%7, r=rows.find(x=>+x.dataset.d===dd);
-        if(!r||!r.dataset.o||CLOSED.has(iso(i))) continue;
-        if(i===0 && now>=m(r.dataset.o)) continue;
+        const dd=(d+i)%7, hh=hrs(i);
+        if(!hh) continue;
+        if(i===0 && now>=m(hh[0])) continue;
         let when;
         if(i===0) when='oggi'; else if(i===1) when='domani';
         else if(i<7) when=GG[dd];
         else {const dt=new Date(base+i*864e5);when=GG[dd]+' '+dt.getUTCDate()+' '+MM[dt.getUTCMonth()];}
-        msg+=' · riapre '+when+' alle '+nice(r.dataset.o); break;
+        msg+=(i===0?' · apre ':' · riapre ')+when+' alle '+nice(hh[0]); break;
       }
       st.textContent=msg;
     }
