@@ -148,23 +148,32 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mute
 .hol-head b{display:block;font-family:var(--display);font-weight:400;font-size:30px;line-height:1;letter-spacing:.03em}
 .hol-head p{margin:2px 0 0;font-size:13px;opacity:.9}
 .hol-special{margin:0;background:var(--lime);color:#2A1240;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}
-.cal{background:#fff;border-radius:16px;padding:10px 8px 8px;color:#2A1240}
-.cal ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.cal-w li{text-align:center;font-size:11px;font-weight:700;color:#6B5D75;padding-bottom:2px}
-.cal-d li{position:relative;border-radius:10px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-variant-numeric:tabular-nums}
-.cal-d .dn{font-family:var(--display);font-size:22px;line-height:1}
-.cal-d .st{font-size:9px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
-.cal-d i{position:absolute;top:2px;left:4px;font-style:normal;font-size:8px;font-weight:700;text-transform:uppercase;opacity:.75}
-.cal-d .op{background:#EEF6E2;color:#2A1240}.cal-d .op .st{color:#3D6A10}
-.cal-d .re{background:#8DC63F;color:#2A1240}
-.cal-d .fe{background:#E63946;color:#fff}
-.cal-d .cl{background:#EFEAF2;color:#9A8DA4}
-.cal-d .sp{background:#552C78;color:#fff;box-shadow:inset 0 0 0 2px #8DC63F}.cal-d .sp .st{color:#8DC63F}
-.cal-d .today{outline:3px solid #F2C14E;outline-offset:1px}
+.cal{background:#fff;border-radius:22px;padding:14px 10px 12px;color:#2A1240;box-shadow:0 14px 30px rgba(20,5,30,.25)}
+.cal-m{display:flex;justify-content:space-between;padding:0 6px 8px;font-family:var(--display);font-size:22px;letter-spacing:.04em;color:#552C78;border-bottom:2px dashed #EDE6F1;margin-bottom:8px}
+.cal-m span:last-child{color:#3D6A10}
+.cal ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);row-gap:8px}
+.cal-w li{text-align:center;font-size:11px;font-weight:700;letter-spacing:.08em;color:#9A8DA4}
+.cal-d li{position:relative;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;font-variant-numeric:tabular-nums}
+.cal-d .dn{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:21px;line-height:1;position:relative;z-index:1}
+.cal-d small{font-size:9px;font-weight:700;line-height:1;margin-top:3px;text-transform:uppercase;letter-spacing:.02em}
+.cal-d .op .dn{color:#2A1240}
+.cal-d .op::after{content:"";position:absolute;top:39px;width:5px;height:5px;border-radius:50%;background:#8DC63F}
+.cal-d .cl .dn{color:#C9C1D1}
+.cal-d .fe::before{content:"";position:absolute;top:0;left:0;right:0;height:36px;background:#FDE3E6}
+.cal-d .fe.s::before{left:6px;border-radius:18px 0 0 18px}
+.cal-d .fe.e::before{right:6px;border-radius:0 18px 18px 0}
+.cal-d .fe.s.e::before{border-radius:18px}
+.cal-d .fe .dn{color:#D62839}
+.cal-d .fe small{color:#D62839}
+.cal-d .re .dn{background:#8DC63F;color:#2A1240;box-shadow:0 4px 10px rgba(141,198,63,.45)}
+.cal-d .re small{color:#3D6A10}
+.cal-d .sp .dn{background:#552C78;color:#fff;box-shadow:0 0 0 3px #8DC63F}
+.cal-d .sp small{color:#552C78}
+.cal-d .today .dn{outline:2px solid #F2C14E;outline-offset:3px}
 .cal-leg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px}
 .cal-leg li{display:flex;align-items:center;gap:6px}
-.cal-leg i{width:12px;height:12px;border-radius:4px}
-.cal-leg .op{background:#EEF6E2}.cal-leg .fe{background:#E63946}.cal-leg .cl{background:#EFEAF2}.cal-leg .sp{background:#552C78;box-shadow:inset 0 0 0 2px #8DC63F}
+.cal-leg i{width:12px;height:12px;border-radius:50%}
+.cal-leg .op{background:#8DC63F}.cal-leg .fe{background:#FDE3E6;box-shadow:inset 0 0 0 2px #D62839}.cal-leg .cl{background:#C9C1D1}.cal-leg .sp{background:#552C78;box-shadow:0 0 0 2px #8DC63F}
 .hol-bye{margin:0;font-size:13px;color:var(--lime);font-weight:600}
 .hours-note{margin:6px 12px 4px;padding:10px 12px;border-radius:10px;background:var(--viola-soft);font-size:13px;color:var(--fg)}
 .egrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
@@ -200,10 +209,11 @@ footer{border-top:1px solid var(--line);padding-block:20px 32px;color:var(--mute
     </div>
     <p id="special-day" class="hol-special" hidden>Oggi lunedì 21 dicembre siamo <strong>aperti dalle 9:00 alle 18:00</strong></p>
     <div class="cal">
+      <div class="cal-m"><span>Dicembre</span><span>Gennaio</span></div>
       <ol class="cal-w" aria-hidden="true"><li>L</li><li>M</li><li>M</li><li>G</li><li>V</li><li>S</li><li>D</li></ol>
-      <ol class="cal-d"><li class="sp" data-iso="2026-12-21"><span class="dn">21</span><i>dic</i><span class="st">9–18</span></li><li class="op" data-iso="2026-12-22"><span class="dn">22</span><span class="st">aperto</span></li><li class="op" data-iso="2026-12-23"><span class="dn">23</span><span class="st">aperto</span></li><li class="op" data-iso="2026-12-24"><span class="dn">24</span><span class="st">aperto</span></li><li class="fe" data-iso="2026-12-25"><span class="dn">25</span><span class="st">chiuso</span></li><li class="fe" data-iso="2026-12-26"><span class="dn">26</span><span class="st">chiuso</span></li><li class="fe" data-iso="2026-12-27"><span class="dn">27</span><span class="st">chiuso</span></li><li class="fe" data-iso="2026-12-28"><span class="dn">28</span><span class="st">chiuso</span></li><li class="fe" data-iso="2026-12-29"><span class="dn">29</span><span class="st">chiuso</span></li><li class="fe" data-iso="2026-12-30"><span class="dn">30</span><span class="st">chiuso</span></li><li class="fe" data-iso="2026-12-31"><span class="dn">31</span><span class="st">chiuso</span></li><li class="fe" data-iso="2027-01-01"><span class="dn">1</span><i>gen</i><span class="st">chiuso</span></li><li class="re" data-iso="2027-01-02"><span class="dn">2</span><span class="st">si riapre</span></li><li class="cl" data-iso="2027-01-03"><span class="dn">3</span><span class="st">chiuso</span></li><li class="cl" data-iso="2027-01-04"><span class="dn">4</span><span class="st">chiuso</span></li><li class="op" data-iso="2027-01-05"><span class="dn">5</span><span class="st">aperto</span></li><li class="fe" data-iso="2027-01-06"><span class="dn">6</span><span class="st">chiuso</span></li><li class="op" data-iso="2027-01-07"><span class="dn">7</span><span class="st">aperto</span></li><li class="op" data-iso="2027-01-08"><span class="dn">8</span><span class="st">aperto</span></li><li class="op" data-iso="2027-01-09"><span class="dn">9</span><span class="st">aperto</span></li><li class="cl" data-iso="2027-01-10"><span class="dn">10</span><span class="st">chiuso</span></li></ol>
+      <ol class="cal-d"><li class="sp" data-iso="2026-12-21"><span class="dn">21</span><small>9–18</small></li><li class="op" data-iso="2026-12-22"><span class="dn">22</span></li><li class="op" data-iso="2026-12-23"><span class="dn">23</span></li><li class="op" data-iso="2026-12-24"><span class="dn">24</span></li><li class="fe s" data-iso="2026-12-25"><span class="dn">25</span><small>Natale</small></li><li class="fe" data-iso="2026-12-26"><span class="dn">26</span></li><li class="fe e" data-iso="2026-12-27"><span class="dn">27</span></li><li class="fe s" data-iso="2026-12-28"><span class="dn">28</span></li><li class="fe" data-iso="2026-12-29"><span class="dn">29</span></li><li class="fe" data-iso="2026-12-30"><span class="dn">30</span></li><li class="fe" data-iso="2026-12-31"><span class="dn">31</span></li><li class="fe e" data-iso="2027-01-01"><span class="dn">1</span><small>gen</small></li><li class="re" data-iso="2027-01-02"><span class="dn">2</span><small>riapre</small></li><li class="cl" data-iso="2027-01-03"><span class="dn">3</span></li><li class="cl" data-iso="2027-01-04"><span class="dn">4</span></li><li class="op" data-iso="2027-01-05"><span class="dn">5</span></li><li class="fe s e" data-iso="2027-01-06"><span class="dn">6</span><small>Befana</small></li><li class="op" data-iso="2027-01-07"><span class="dn">7</span></li><li class="op" data-iso="2027-01-08"><span class="dn">8</span></li><li class="op" data-iso="2027-01-09"><span class="dn">9</span></li><li class="cl" data-iso="2027-01-10"><span class="dn">10</span></li></ol>
     </div>
-    <ul class="cal-leg"><li><i class="op"></i>Aperto</li><li><i class="fe"></i>Chiuso per le feste</li><li><i class="cl"></i>Chiusura settimanale</li><li><i class="sp"></i>Apertura speciale</li></ul>
+    <ul class="cal-leg"><li><i class="op"></i>Aperto</li><li><i class="fe"></i>Chiuso per le feste</li><li><i class="cl"></i>Chiuso (lun e dom)</li><li><i class="sp"></i>Apertura speciale</li></ul>
     <p class="hol-bye">Buone feste da Parrucchificio 79!</p>
   </div>
 </aside>
